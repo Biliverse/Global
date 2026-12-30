@@ -9,6 +9,10 @@ permissions:
   actions: read
   contents: read
 
+concurrency:
+  group: global-dev
+  cancel-in-progress: true
+
 jobs:
   dev:
     uses: ./.github/workflows/dev.yml
@@ -19,10 +23,8 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
-        with:
-          ref: dev
       - name: Install Node Dependencies
-        uses: ./.github/actions/node-build
+        uses: ./.github/actions/setup-node
         with:
           package-token: ${{ secrets.PACKAGE_TOKEN }}
       - name: Deploy Cloudflare Pages
@@ -38,10 +40,8 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
-        with:
-          ref: dev
       - name: Install Node Dependencies
-        uses: ./.github/actions/node-build
+        uses: ./.github/actions/setup-node
         with:
           package-token: ${{ secrets.PACKAGE_TOKEN }}
       - name: Deploy Cloudflare Worker
@@ -64,8 +64,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GIST_TOKEN }}
         run: |
           node --input-type=module <<'JS'
-          import { readFile, writeFile } from "node:fs/promises";
-          const names = ["request.dev.bundle.js","response.dev.bundle.js","BiliBili.Global.dev.sgmodule","BiliBili.Global.dev.plugin","BiliBili.Global.dev.snippet","BiliBili.Global.dev.stoverride","config.dev.bundle.js","BiliBili.Global.dev.boxjs.json"];
+          import { readdir, readFile, writeFile } from "node:fs/promises";
+          const names = await readdir("dist");
           const files = Object.fromEntries(await Promise.all(names.map(async name => [name, { content: await readFile(`dist/${name}`, "utf8") }])));
           await writeFile("gist-update.json", JSON.stringify({ description: "📺 BiliBili: 🌐 Global β", files }));
           JS
