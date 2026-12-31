@@ -1,10 +1,9 @@
-import { type ArgumentItem, defineConfig } from "@iringo/arguments-builder";
+import { type ArgumentItem, defineConfig } from "@nsnanocat/arguments-builder";
 
 export const output = {
 	surge: {
 		path: "./dist/BiliBili.Global.sgmodule",
 		transformEgern: {
-			enable: true,
 			path: "./dist/BiliBili.Global.yaml",
 		},
 	},
@@ -25,11 +24,7 @@ export const output = {
 			template: "./template/shadowrocket.handlebars",
 		},
 	],
-	dts: {
-		isExported: true,
-		path: "./src/types.d.ts",
-	},
-	boxjsSettings: {
+	boxjs: {
 		path: "./template/boxjs.settings.json",
 		scope: "@Biliverse.Global.Settings",
 	},
@@ -121,7 +116,7 @@ export const args: ArgumentItem[] = [
 		name: "[储存] 配置类型",
 		defaultValue: "Argument",
 		type: "string",
-		exclude: ["boxjs"],
+		exclude: ["boxjs", "preferences"],
 		options: [
 			{
 				key: "Argument",
@@ -157,4 +152,4 @@ export const args: ArgumentItem[] = [
 
 export const argsFull: ArgumentItem[] = [...args];
 
-export default defineConfig({ output, args: argsFull });
+export default defineConfig({ output: { boxjs: output.boxjs, dts: { isExported: true, path: "./src/types.d.ts" } }, args: argsFull });

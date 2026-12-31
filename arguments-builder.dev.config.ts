@@ -1,5 +1,5 @@
-import { defineConfig } from "@iringo/arguments-builder";
-import { argsFull } from "./arguments-builder.full.config";
+import { defineConfig } from "@nsnanocat/arguments-builder";
+import { argsFull } from "./arguments-builder.full.config.ts";
 
 export default defineConfig({
 	args: argsFull,
@@ -10,6 +10,6 @@ export default defineConfig({
 			{ path: "./dist/BiliBili.Global.dev.snippet", template: "./template/quantumultx.dev.handlebars" },
 			{ path: "./dist/BiliBili.Global.dev.stoverride", template: "./template/stash.dev.handlebars" },
 		],
-		boxjsSettings: { path: "./dist/BiliBili.Global.dev.boxjs.json", scope: "@Biliverse.Global.Settings" },
+		boxjs: { path: "./dist/BiliBili.Global.dev.boxjs.json", scope: "@Biliverse.Global.Settings" },
 	},
 });
